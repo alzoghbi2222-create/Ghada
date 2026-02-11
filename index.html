@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Ghada ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow-x:hidden;
+  color:#fff;
+}
+
+/* ===== PASSWORD ===== */
+#lock{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.6);
+  z-index:10;
+}
+
+.lock-box{
+  background:rgba(255,255,255,.15);
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  backdrop-filter:blur(10px);
+}
+
+.lock-box h2{
+  margin-bottom:15px;
+}
+
+.lock-box input{
+  width:120px;
+  padding:10px;
+  margin:5px;
+  border:none;
+  border-radius:10px;
+  text-align:center;
+  font-size:18px;
+}
+
+.lock-box button{
+  margin-top:15px;
+  padding:10px 30px;
+  border:none;
+  border-radius:20px;
+  background:#ff5f9e;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* ===== CONTENT ===== */
+#content{
+  display:none;
+  padding:40px 15px;
+  text-align:center;
+}
+
+h1{
+  font-size:40px;
+  margin-bottom:20px;
+}
+
+.rotate-img{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  object-fit:cover;
+  margin:20px auto;
+  animation:spin 20s linear infinite;
+  box-shadow:0 0 25px rgba(255,255,255,.7);
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+.section{
+  margin:40px auto;
+  max-width:700px;
+  background:rgba(255,255,255,.15);
+  padding:25px;
+  border-radius:25px;
+  animation:fadeUp 2s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.typing{
+  font-size:20px;
+  line-height:1.9;
+  white-space:pre-wrap;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%,100%{opacity:1;}
+  50%{opacity:.8;}
+}
+
+/* ===== HEARTS ===== */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  color:rgba(255,255,255,.6);
+  font-size:20px;
+  animation:float 10s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-120vh);opacity:0;}
+}
+
+footer{
+  margin-top:40px;
+  font-size:18px;
+  opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="lock">
+  <div class="lock-box">
+    <h2>اكتبي عيد ميلادك يا غادة 🤍<br>Ghada’s Birthday</h2>
+    <input id="day" type="number" placeholder="Day">
+    <input id="month" type="number" placeholder="Month">
+    <br>
+    <button onclick="check()">دخول</button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+
+<h1>غادة ❤️ Ghada</h1>
+
+<img src="photo.jpg" class="rotate-img">
+
+<div class="section">
+  <div class="typing">
+غادة…  
+وجودك في حياة شخص بيغير حاجات كتير من غير ما ياخد باله  
+ابتسامتك أمان  
+وكلامك راحة  
+وقربك نعمة حقيقية 🤍  
+
+Ghada…  
+You are not just a name,  
+you are a feeling,  
+a calm place,  
+and a beautiful presence.
+  </div>
+</div>
+
+<div class="section">
+  <div class="typing">
+في ناس ربنا بيحطهم في حياتنا  
+علشان يثبت إن الجمال لسه موجود  
+وإن الطيبة لسه ليها مكان  
+وانتي واحدة من الناس دي 💫  
+
+Some people come into our lives  
+to prove that hearts can still be pure  
+and souls can still be kind.
+  </div>
+</div>
+
+<div class="section">
+  <div class="typing">
+وجودك حلو  
+قريب من القلب  
+وسهل يتعاش معاه  
+وأتمنى دايمًا تفضلي بخير  
+وتفضلي سبب ابتسامة لأي حد حواليكي 🤍  
+
+Stay safe, stay happy  
+and never forget how special you are.
+  </div>
+</div>
+
+<footer>
+Made with care ✨  
+— Ahmed
+</footer>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+function check(){
+  let d = document.getElementById("day").value;
+  let m = document.getElementById("month").value;
+
+  if(d == 27 && m == 8){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("content").style.display="block";
+    hearts();
+  }else{
+    alert("التاريخ غلط 🤍");
+  }
+}
+
+function hearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),10000);
+  },800);
+}
+</script>
+
+</body>
+</html>
